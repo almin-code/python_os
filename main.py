@@ -1,11 +1,20 @@
-import platform
+import webbrowser
+from plyer import notification
+import time
+import threading
 
-python_version = platform.python_version_tuple()
+webbrowser.get("/usr/bin/firefox").open("https://flowzee.co")
 
-python_main_version = python_version[0]
-python_main_version = int(python_main_version)
+def sendNotification():
+    while True:
+        notification.notify(
+            title="Currently you're on the work",
+            message="Don't give up from your dreams",
+            timeout=3
+        )
+        time.sleep(5)
 
-if python_main_version > 3:
-    print("Ne koristite dobru verziju pythona")
-else:
-    print("Koristite dobru verziju pythona")
+notfthreading = threading.Thread(target=sendNotification)
+notfthreading.start()
+
+print("Your work time is already started")
